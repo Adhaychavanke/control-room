@@ -1,5 +1,15 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 21:37 IST - job-0004.json
+Stable engine label; Pages and templates use it. HerDesire: approved 20 quotes first, style examples, 15 new spares. Then HerDesire test run (posts nothing).
+
+- step 1 set_ref: OK - page-engine stable -> 8b993a7
+- step 2 push_zip: OK - 4 files -> herdesire-posts (568306c)
+- step 3 push_zip: OK - 1 files -> card-template (c0f3a2d)
+- step 4 push_zip: OK - 1 files -> montage-template (d9fc829)
+- step 5 run_workflow: OK - started posts.yml in herdesire-posts with {'mode': 'test'}: https://github.com/Adhaychavanke/herdesire-posts/actions
+- result: DONE
+
 ## 29 Dec 2026 21:30 IST - job-0003.json
 Sync bot update (stable engine label, key copying under other names, retries) + HerDesire repo with its keys. Nothing posts (live.txt = no).
 
