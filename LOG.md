@@ -1,5 +1,13 @@
 # Sync bot log (newest first)
 
+## 30 Dec 2026 00:03 IST - job-0010.json
+New META_TOKEN (with comment permissions): copy to comment-replier and herdesire-posts, dry run comments again.
+
+- step 1 set_secrets: OK - secrets set in comment-replier: META_TOKEN
+- step 2 set_secrets: OK - secrets set in herdesire-posts: META_TOKEN
+- step 3 run_workflow: OK - started replies.yml in comment-replier with {'mode': 'dry'}: https://github.com/Adhaychavanke/comment-replier/actions
+- result: DONE
+
 ## 29 Dec 2026 23:57 IST - job-0009.json
 Post the two approved ClassyLegacy previews: mafia_1 on MoneyRefined, mafia_2 on ClassyLegacy (each Page's next scheduled reel is skipped).
 
