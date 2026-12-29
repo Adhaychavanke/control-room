@@ -1,5 +1,14 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 23:15 IST - job-0006.json
+Comment replier for all Pages: new repo, secrets, first run as a dry run (nothing posted).
+
+- step 1 create_repo: OK - created https://github.com/Adhaychavanke/comment-replier
+- step 2 push_zip: OK - 5 files -> comment-replier (cb5da1d)
+- step 3 set_secrets: OK - secrets set in comment-replier: META_TOKEN, GROQ_API_KEY, GEMINI_API_KEY; missing: META_TOKEN_LIMITLESS (not saved in control-room), META_TOKEN_RAZERITE (not saved in control-room)
+- step 4 run_workflow: OK - started replies.yml in comment-replier with {'mode': 'dry'}: https://github.com/Adhaychavanke/comment-replier/actions
+- result: DONE
+
 ## 29 Dec 2026 22:20 IST - job-0005.json
 HerDesire warm-up schedule: 8 posts a day (5 reels, 3 photos). Still OFF (live.txt = no) until the owner says go.
 
