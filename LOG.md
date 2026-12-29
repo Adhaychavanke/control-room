@@ -1,5 +1,14 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 21:30 IST - job-0003.json
+Sync bot update (stable engine label, key copying under other names, retries) + HerDesire repo with its keys. Nothing posts (live.txt = no).
+
+- step 1 push_zip: OK - 2 files -> control-room (1404772)
+- step 2 create_repo: OK - created https://github.com/Adhaychavanke/herdesire-posts
+- step 3 push_zip: OK - 15 files -> herdesire-posts (2644210)
+- step 4 set_secrets: OK - secrets set in herdesire-posts: META_TOKEN, GEMINI_API_KEY, GROQ_API_KEY
+- result: DONE
+
 ## 29 Dec 2026 21:03 IST - job-0002.json
 Create the shared engine and the two Page templates (nothing posts).
 
