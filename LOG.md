@@ -1,5 +1,11 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 22:20 IST - job-0005.json
+HerDesire warm-up schedule: 8 posts a day (5 reels, 3 photos). Still OFF (live.txt = no) until the owner says go.
+
+- step 1 set_file: OK - page.json in herdesire-posts: e8cb1cb
+- result: DONE
+
 ## 29 Dec 2026 21:37 IST - job-0004.json
 Stable engine label; Pages and templates use it. HerDesire: approved 20 quotes first, style examples, 15 new spares. Then HerDesire test run (posts nothing).
 
