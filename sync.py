@@ -15,7 +15,8 @@ Job file (JSON):
      {"do": "set_file", "repo": "herdesire-posts", "path": "live.txt", "text": "yes\\n", "message": "..."},
      {"do": "run_workflow", "repo": "herdesire-posts", "workflow": "posts.yml", "inputs": {"mode": "test"}},
      {"do": "disable_workflow", "repo": "moneyyrefined-oldmoney", "workflow": "reels_page2.yml"},
-     {"do": "enable_workflow", "repo": "...", "workflow": "..."}
+     {"do": "enable_workflow", "repo": "...", "workflow": "..."},
+     {"do": "set_ref", "repo": "page-engine", "branch": "stable", "from": "main"}
    ]}
 Secrets the bot can copy into other repos: only those saved in THIS repo and passed to it by the
 workflow (GH_PAT is never copied). Values never appear in logs or files.
@@ -177,17 +178,19 @@ def step_set_secrets(st, files):
     key = gh("GET", f"/repos/{OWNER}/{st['repo']}/actions/secrets/public-key")
     pk = public.PublicKey(key["key"].encode(), encoding.Base64Encoder())
     done, missing = [], []
-    for name in st["names"]:
-        if name not in COPYABLE:
-            missing.append(f"{name} (not allowed)")
+    for entry in st["names"]:
+        src, _, dest = entry.partition(":")      # "META_TOKEN_RAZERITE:META_TOKEN" copies under another name
+        dest = dest or src
+        if src not in COPYABLE and not src.startswith("META_TOKEN_"):
+            missing.append(f"{src} (not allowed)")
             continue
-        val = os.environ.get(name, "")
+        val = os.environ.get(src, "")
         if not val.strip():
-            missing.append(f"{name} (not saved in control-room)")
+            missing.append(f"{src} (not saved in control-room)")
             continue
         enc = base64.b64encode(public.SealedBox(pk).encrypt(val.encode())).decode()
-        gh("PUT", f"/repos/{OWNER}/{st['repo']}/actions/secrets/{name}", json={"encrypted_value": enc, "key_id": key["key_id"]})
-        done.append(name)
+        gh("PUT", f"/repos/{OWNER}/{st['repo']}/actions/secrets/{dest}", json={"encrypted_value": enc, "key_id": key["key_id"]})
+        done.append(dest if dest == src else f"{src} as {dest}")
     msg = f"secrets set in {st['repo']}: {', '.join(done) or 'none'}"
     if missing:
         msg += f"; missing: {', '.join(missing)}"
@@ -195,8 +198,15 @@ def step_set_secrets(st, files):
 
 
 def step_run_workflow(st, files):
-    gh("POST", f"/repos/{OWNER}/{st['repo']}/actions/workflows/{st['workflow']}/dispatches",
-       json={"ref": st.get("ref", "main"), "inputs": st.get("inputs", {})})
+    for attempt in range(8):                  # a just-pushed workflow can take a minute to be known
+        try:
+            gh("POST", f"/repos/{OWNER}/{st['repo']}/actions/workflows/{st['workflow']}/dispatches",
+               json={"ref": st.get("ref", "main"), "inputs": st.get("inputs", {})})
+            break
+        except RuntimeError:
+            if attempt == 7:
+                raise
+            time.sleep(15)
     return f"started {st['workflow']} in {st['repo']} with {st.get('inputs', {})}: https://github.com/{OWNER}/{st['repo']}/actions"
 
 
@@ -205,7 +215,18 @@ def step_workflow_state(st, files, enable):
     return f"{'enabled' if enable else 'disabled'} {st['workflow']} in {st['repo']}"
 
 
-STEPS = {"push_zip": step_push_zip, "set_file": step_set_file, "create_repo": step_create_repo,
+def step_set_ref(st, files):
+    """{"do": "set_ref", "repo": "page-engine", "branch": "stable", "from": "main"}"""
+    sha = gh("GET", f"/repos/{OWNER}/{st['repo']}/git/ref/heads/{st.get('from', 'main')}")["object"]["sha"]
+    r = requests.get(f"{API}/repos/{OWNER}/{st['repo']}/git/ref/heads/{st['branch']}", headers=GH, timeout=60)
+    if r.status_code == 200:
+        gh("PATCH", f"/repos/{OWNER}/{st['repo']}/git/refs/heads/{st['branch']}", json={"sha": sha, "force": True})
+    else:
+        gh("POST", f"/repos/{OWNER}/{st['repo']}/git/refs", json={"ref": f"refs/heads/{st['branch']}", "sha": sha})
+    return f"{st['repo']} {st['branch']} -> {sha[:7]}"
+
+
+STEPS = {"set_ref": step_set_ref, "push_zip": step_push_zip, "set_file": step_set_file, "create_repo": step_create_repo,
          "set_secrets": step_set_secrets, "run_workflow": step_run_workflow,
          "disable_workflow": lambda st, f: step_workflow_state(st, f, False),
          "enable_workflow": lambda st, f: step_workflow_state(st, f, True)}

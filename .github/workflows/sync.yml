@@ -28,6 +28,8 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           GOOGLE_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_SERVICE_ACCOUNT }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
+          META_TOKEN_RAZERITE: ${{ secrets.META_TOKEN_RAZERITE }}
+          META_TOKEN_LIMITLESS: ${{ secrets.META_TOKEN_LIMITLESS }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
