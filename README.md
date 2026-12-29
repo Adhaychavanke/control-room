@@ -1,10 +1,13 @@
 # control-room
 
-Shared notebook for the two Claude chats that run the Page automation. Public, so both can read it.
-No tokens, keys or passwords ever go here.
+The sync bot and the shared notebook for the Page automation. Public; no tokens or keys ever go in files here.
 
-- STATUS.md  the current state of every Page and repo (replace lines when things change)
-- LOG.md     what happened, newest first (add one entry per job)
+- sync.py + .github/workflows/sync.yml: every 15 minutes, carries out new jobs that the Claude chat puts
+  in the Drive folder bot-updates (inside the clips folder): pushes files to repos, creates repos, copies
+  secrets into them, runs test posts, switches workflows on or off.
+- LOG.md: what every job did (newest first). done_jobs.txt: jobs already carried out.
+- STATUS.md: current state of every Page.
 
-Who writes: only the chat with GitHub access pushes here. The other chat reads it from GitHub and
-sends its own updates as a "Handoff" block that the owner pastes across.
+Secrets saved here (Settings > Secrets and variables > Actions), entered once by the owner:
+GH_PAT (classic token, scopes repo + workflow), GOOGLE_SERVICE_ACCOUNT, GEMINI_API_KEY, GROQ_API_KEY,
+META_TOKEN (after the Meta System User exists). The bot copies the ones a Page needs into that Page's repo.
