@@ -1,5 +1,13 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 23:57 IST - job-0009.json
+Post the two approved ClassyLegacy previews: mafia_1 on MoneyRefined, mafia_2 on ClassyLegacy (each Page's next scheduled reel is skipped).
+
+- step 1 push_zip: OK - 2 files -> moneyyrefined-oldmoney (0dbaf67)
+- step 2 run_workflow: OK - started post_file.yml in moneyyrefined-oldmoney with {'file': 'reel_test_2/mafia_1.mp4', 'text': 'Big money never comes clean.', 'page': ''}: https://github.com/Adhaychavanke/moneyyrefined-oldmoney/actions
+- step 3 run_workflow: OK - started post_file.yml in moneyyrefined-oldmoney with {'file': 'reel_test_2/mafia_2.mp4', 'text': 'Money is money, legal or illegal.', 'page': '2'}: https://github.com/Adhaychavanke/moneyyrefined-oldmoney/actions
+- result: DONE
+
 ## 29 Dec 2026 23:47 IST - job-0008.json
 Reels: skip duplicate copies of the same video and clips that stutter; preview workflow; ClassyLegacy preview with the new mafia track (nothing posted).
 
