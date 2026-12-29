@@ -1,5 +1,19 @@
 # Sync bot log (newest first)
 
+## 29 Dec 2026 23:47 IST - job-0008.json
+Reels: skip duplicate copies of the same video and clips that stutter; preview workflow; ClassyLegacy preview with the new mafia track (nothing posted).
+
+- step 1 push_zip: OK - 2 files -> moneyyrefined-oldmoney (6fa09bb)
+- step 2 run_workflow: OK - started reel_preview.yml in moneyyrefined-oldmoney with {'music_folder': '1XqtKeYBiixbxqG608xCIjdSkR2wa-MXx', 'page': '2', 'themes': 'mafia,mafia'}: https://github.com/Adhaychavanke/moneyyrefined-oldmoney/actions
+- result: DONE
+
+## 29 Dec 2026 23:47 IST - job-0007.json
+Comment replier: fix the save step (dry-run results were not saved), run the dry run again.
+
+- step 1 set_file: OK - .github/workflows/replies.yml in comment-replier: 48bcd08
+- step 2 run_workflow: OK - started replies.yml in comment-replier with {'mode': 'dry'}: https://github.com/Adhaychavanke/comment-replier/actions
+- result: DONE
+
 ## 29 Dec 2026 23:15 IST - job-0006.json
 Comment replier for all Pages: new repo, secrets, first run as a dry run (nothing posted).
 
