@@ -1,5 +1,11 @@
 # Sync bot log (newest first)
 
+## 30 Dec 2026 00:58 IST - job-0011.json
+Comment replier goes live (StoicRise, HerDesire; others when their tokens exist).
+
+- step 1 set_file: OK - pages.json in comment-replier: d8908e2
+- result: DONE
+
 ## 30 Dec 2026 00:03 IST - job-0010.json
 New META_TOKEN (with comment permissions): copy to comment-replier and herdesire-posts, dry run comments again.
 
