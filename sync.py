@@ -24,6 +24,7 @@ workflow (GH_PAT is never copied). Values never appear in logs or files.
 import base64
 import io
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -226,7 +227,80 @@ def step_set_ref(st, files):
     return f"{st['repo']} {st['branch']} -> {sha[:7]}"
 
 
-STEPS = {"set_ref": step_set_ref, "push_zip": step_push_zip, "set_file": step_set_file, "create_repo": step_create_repo,
+def step_health(st, files):
+    """{"do": "health", "hours": 48}: read-only check of every repo -> HEALTH.md. Changes nothing.
+    Per repo: workflow runs in the last N hours (ok / failed, and which step failed), who pushed commits,
+    outside collaborators, deploy keys, webhooks, secret names (never values)."""
+    from datetime import datetime, timedelta, timezone
+    hours = int(st.get("hours", 48))
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    ist = timezone(timedelta(hours=5, minutes=30))
+    def get(path):
+        r = requests.get(f"{API}{path}", headers=GH, timeout=60)
+        return r.json() if r.status_code == 200 else None
+    def when(t):
+        return datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ist).strftime("%d %b %H:%M")
+    out = [f"# Health check - {datetime.now(ist):%d %b %Y %H:%M} IST (last {hours} h)", ""]
+    problems = 0
+    repos = get(f"/user/repos?per_page=100&affiliation=owner&sort=pushed") or []
+    for rp in repos:
+        name = rp["name"]
+        out.append(f"## {name} ({'private' if rp.get('private') else 'public'})")
+        wfs = (get(f"/repos/{OWNER}/{name}/actions/workflows?per_page=100") or {}).get("workflows", [])
+        for wf in wfs:
+            runs = (get(f"/repos/{OWNER}/{name}/actions/workflows/{wf['id']}/runs?per_page=100"
+                        f"&created=>={since:%Y-%m-%dT%H:%M:%SZ}") or {}).get("workflow_runs", [])
+            done = [r for r in runs if r.get("status") == "completed"]
+            bad = [r for r in done if r.get("conclusion") not in ("success", "skipped", "cancelled")]
+            line = f"- {wf['name']} ({wf['state']}): {len(done)} runs, {len(done) - len(bad)} ok, {len(bad)} failed"
+            if wf["state"] != "active":
+                line += "  [workflow is OFF]"
+            out.append(line)
+            for r in bad[:4]:
+                problems += 1
+                jobs = (get(f"/repos/{OWNER}/{name}/actions/runs/{r['id']}/jobs") or {}).get("jobs", [])
+                steps = [f"{j['name']} > {s['name']}" for j in jobs for s in j.get("steps", [])
+                         if s.get("conclusion") == "failure"]
+                ann = []
+                for j in jobs:
+                    for a in (get(f"/repos/{OWNER}/{name}/check-runs/{j['id']}/annotations") or [])[:3]:
+                        if a.get("annotation_level") == "failure":
+                            ann.append(a.get("message", "")[:200].replace("\n", " "))
+                out.append(f"  - FAILED {when(r['created_at'])} IST ({r.get('event')}): "
+                           f"{'; '.join(steps) or r.get('conclusion')}" + (f" | {' | '.join(ann)}" if ann else ""))
+                for j in jobs[:1]:                     # the last lines the failing job printed
+                    try:
+                        lg = requests.get(f"{API}/repos/{OWNER}/{name}/actions/jobs/{j['id']}/logs",
+                                          headers=GH, timeout=60).text
+                    except Exception:
+                        lg = ""
+                    tail = [re.sub(r"^\S+Z ", "", x).strip() for x in lg.splitlines()]
+                    tail = [x for x in tail if x and not x.startswith("##[") and "git " not in x[:6]]
+                    cut = max((i for i, x in enumerate(tail) if "Process completed with exit code" in x), default=len(tail))
+                    for x in tail[max(0, cut - 6):cut]:
+                        out.append(f"      > {x[:220].replace(PAT, '***')}")
+        commits = get(f"/repos/{OWNER}/{name}/commits?per_page=100&since={since:%Y-%m-%dT%H:%M:%SZ}") or []
+        who = {}
+        for c in commits if isinstance(commits, list) else []:
+            n = (c.get("commit", {}).get("author") or {}).get("name", "?")
+            who[n] = who.get(n, 0) + 1
+        out.append(f"- commits: {sum(who.values())} by " + (", ".join(f"{k} ({v})" for k, v in who.items()) or "nobody"))
+        collab = [c["login"] for c in (get(f"/repos/{OWNER}/{name}/collaborators") or []) if c["login"] != OWNER]
+        keys = get(f"/repos/{OWNER}/{name}/keys") or []
+        hooks = get(f"/repos/{OWNER}/{name}/hooks") or []
+        secrets = [x["name"] for x in (get(f"/repos/{OWNER}/{name}/actions/secrets") or {}).get("secrets", [])]
+        out.append(f"- outside collaborators: {', '.join(collab) or 'none'}; deploy keys: {len(keys)}; webhooks: {len(hooks)}")
+        out.append(f"- secret names: {', '.join(secrets) or 'none'}")
+        if collab or keys or hooks:
+            problems += 1
+        out.append("")
+    ssh = get("/user/keys")
+    out.append(f"Account SSH keys: {len(ssh) if isinstance(ssh, list) else 'not visible to this token'}")
+    (HERE / "HEALTH.md").write_text("\n".join(out) + "\n")
+    return f"HEALTH.md written: {len(repos)} repos, {problems} things to look at"
+
+
+STEPS = {"health": step_health, "set_ref": step_set_ref, "push_zip": step_push_zip, "set_file": step_set_file, "create_repo": step_create_repo,
          "set_secrets": step_set_secrets, "run_workflow": step_run_workflow,
          "disable_workflow": lambda st, f: step_workflow_state(st, f, False),
          "enable_workflow": lambda st, f: step_workflow_state(st, f, True)}
