@@ -1,5 +1,32 @@
 # Sync bot log (newest first)
 
+## 30 Dec 2026 22:50 IST - job-0017.json
+HerDesire goes live. ClassyLegacy switch: old workflow off, new repo classylegacy-reels on; MoneyRefined also avoids ClassyLegacy's shot orders.
+
+- step 1 set_file: OK - live.txt in herdesire-posts: 5bd9166
+- step 2 set_file: OK - reel_bot.py in moneyyrefined-oldmoney: b92df55
+- step 3 set_file: OK - .github/workflows/reels.yml in moneyyrefined-oldmoney: e951bb4
+- step 4 disable_workflow: OK - disabled reels_page2.yml in moneyyrefined-oldmoney
+- step 5 set_file: OK - reels_live_2.txt in moneyyrefined-oldmoney: 1483f45
+- step 6 set_file: OK - reel_state.json in classylegacy-reels: 5d76d32
+- step 7 set_file: OK - reels_live.txt in classylegacy-reels: 0c5803d
+- result: DONE
+
+## 30 Dec 2026 22:50 IST - job-0015.json
+Sync bot update: new read-only 'health' step (checks every repo, workflow runs, commits, access) -> HEALTH.md.
+
+- step 1 set_file: OK - sync.py in control-room: 185311d
+- step 2 set_file: OK - .github/workflows/sync.yml in control-room: c0c2090
+- result: DONE
+
+## 30 Dec 2026 22:50 IST - job-0014.json
+Reels: never crash over stuttering clips (try 20 picks, then post anyway) - live repo and engine.
+
+- step 1 set_file: OK - reel_bot.py in moneyyrefined-oldmoney: 1d5858a
+- step 2 set_file: OK - reel_bot.py in page-engine: 950764d
+- step 3 set_ref: OK - page-engine stable -> 950764d
+- result: DONE
+
 ## 30 Dec 2026 20:08 IST - job-0013.json
 ClassyLegacy to its own repo, step 1: engine gets the duplicate/stutter fix (stable), create classylegacy-reels (paused), secrets, test reels (nothing posted).
 
