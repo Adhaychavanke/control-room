@@ -1,5 +1,16 @@
 # Sync bot log (newest first)
 
+## 30 Dec 2026 20:08 IST - job-0013.json
+ClassyLegacy to its own repo, step 1: engine gets the duplicate/stutter fix (stable), create classylegacy-reels (paused), secrets, test reels (nothing posted).
+
+- step 1 push_zip: OK - 1 files -> page-engine (e1d80ed)
+- step 2 set_ref: OK - page-engine stable -> e1d80ed
+- step 3 create_repo: OK - created https://github.com/Adhaychavanke/classylegacy-reels
+- step 4 push_zip: OK - 8 files -> classylegacy-reels (7e4a830)
+- step 5 set_secrets: OK - secrets set in classylegacy-reels: META_TOKEN_RAZERITE as META_TOKEN, GOOGLE_SERVICE_ACCOUNT; missing: GOOGLE_API_KEY (not saved in control-room)
+- step 6 run_workflow: OK - started reels.yml in classylegacy-reels with {'mode': 'test'}: https://github.com/Adhaychavanke/classylegacy-reels/actions
+- result: DONE
+
 ## 30 Dec 2026 19:17 IST - job-0012.json
 Copy META_TOKEN_LIMITLESS (and META_TOKEN_RAZERITE if saved) to comment-replier; token check, nothing posted.
 
