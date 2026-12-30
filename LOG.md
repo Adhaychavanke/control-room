@@ -1,5 +1,12 @@
 # Sync bot log (newest first)
 
+## 30 Dec 2026 19:17 IST - job-0012.json
+Copy META_TOKEN_LIMITLESS (and META_TOKEN_RAZERITE if saved) to comment-replier; token check, nothing posted.
+
+- step 1 set_secrets: OK - secrets set in comment-replier: META_TOKEN_LIMITLESS, META_TOKEN_RAZERITE
+- step 2 run_workflow: OK - started replies.yml in comment-replier with {'mode': 'check'}: https://github.com/Adhaychavanke/comment-replier/actions
+- result: DONE
+
 ## 30 Dec 2026 00:58 IST - job-0011.json
 Comment replier goes live (StoicRise, HerDesire; others when their tokens exist).
 
