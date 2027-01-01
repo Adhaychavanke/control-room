@@ -1,5 +1,15 @@
 # Sync bot log (newest first)
 
+## 01 Jan 2027 09:24 IST - job-0019.json
+URGENT: ClassyLegacy reels from the new repo reach nobody (new app still in Development mode). Post from the old repo again until the app is Live. Health check shows real error lines.
+
+- step 1 set_file: OK - reels_live.txt in classylegacy-reels: f3723b2
+- step 2 set_file: OK - reel_state_2.json in moneyyrefined-oldmoney: 1b606df
+- step 3 set_file: OK - reels_live_2.txt in moneyyrefined-oldmoney: cbfb5ba
+- step 4 enable_workflow: OK - enabled reels_page2.yml in moneyyrefined-oldmoney
+- step 5 set_file: OK - sync.py in control-room: a7306e8
+- result: DONE
+
 ## 01 Jan 2027 09:02 IST - job-0018.json
 MoneyRefined uses only nstopwealth clips; lag check on the actual frames of every piece (live repo + engine); read-only insights report for all Pages; health check of all repos.
 
