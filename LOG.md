@@ -1,5 +1,12 @@
 # Sync bot log (newest first)
 
+## 01 Jan 2027 10:13 IST - job-0021.json
+Automatic ClassyLegacy switch: from 18:30 today the new repo posts; after its first 3 reels prove visible it becomes permanent, otherwise it goes back to the old repo by itself.
+
+- step 1 set_file: OK - switch.py in control-room: 9a421d6
+- step 2 set_file: OK - .github/workflows/switch.yml in control-room: 584d006
+- result: DONE
+
 ## 01 Jan 2027 09:35 IST - job-0020.json
 Health check with the real error lines (read-only).
 
