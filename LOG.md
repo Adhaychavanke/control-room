@@ -1,5 +1,11 @@
 # Sync bot log (newest first)
 
+## 01 Jan 2027 09:35 IST - job-0020.json
+Health check with the real error lines (read-only).
+
+- step 1 health: OK - HEALTH.md written: 9 repos, 6 things to look at
+- result: DONE
+
 ## 01 Jan 2027 09:24 IST - job-0019.json
 URGENT: ClassyLegacy reels from the new repo reach nobody (new app still in Development mode). Post from the old repo again until the app is Live. Health check shows real error lines.
 
