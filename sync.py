@@ -274,10 +274,10 @@ def step_health(st, files):
                                           headers=GH, timeout=60).text
                     except Exception:
                         lg = ""
-                    tail = [re.sub(r"^\S+Z ", "", x).strip() for x in lg.splitlines()]
-                    tail = [x for x in tail if x and not x.startswith("##[") and "git " not in x[:6]]
-                    cut = max((i for i, x in enumerate(tail) if "Process completed with exit code" in x), default=len(tail))
-                    for x in tail[max(0, cut - 6):cut]:
+                    lines = [re.sub(r"^\S+Z ", "", x).strip() for x in lg.splitlines()]
+                    cut = max((i for i, x in enumerate(lines) if "Process completed with exit code" in x), default=len(lines))
+                    tail = [x for x in lines[:cut] if x and not x.startswith(("##[group]", "##[endgroup]"))]
+                    for x in tail[-10:]:
                         out.append(f"      > {x[:220].replace(PAT, '***')}")
         commits = get(f"/repos/{OWNER}/{name}/commits?per_page=100&since={since:%Y-%m-%dT%H:%M:%SZ}") or []
         who = {}
