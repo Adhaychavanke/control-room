@@ -1,0 +1,38 @@
+name: ClassyLegacy switch
+
+# Every hour: moves ClassyLegacy to classylegacy-reels step by step and checks its first reels are seen
+# (see switch.py). Stops by itself when done or reverted.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-bot
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -u switch.py
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          META_TOKEN_RAZERITE: ${{ secrets.META_TOKEN_RAZERITE }}
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          for f in switch_state.json SWITCH.md; do if [ -e "$f" ]; then git add "$f"; fi; done
+          git commit -m "switch progress" || echo "nothing to save"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
